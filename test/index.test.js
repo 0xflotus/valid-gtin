@@ -1,5 +1,5 @@
 import { validate, calculateChecksum } from '../dist/index.js';
-import fc from 'fast-check';
+import { array, assert, integer, property, string, stringMatching } from 'fast-check';
 import { describe, expect, it, test } from 'vite-plus/test';
 
 describe('GTIN Validation', () => {
@@ -27,8 +27,8 @@ describe('GTIN Validation', () => {
   });
 
   it('rejects strings containing non-numeric characters', () => {
-    fc.assert(
-      fc.property(fc.string(), (str) => {
+    assert(
+      property(string(), (str) => {
         if (!/^\d+$/.test(str)) {
           expect(validate(str)).toBe(false);
         }
@@ -37,10 +37,9 @@ describe('GTIN Validation', () => {
   });
 
   it('rejects numbers with invalid length', () => {
-    fc.assert(
-      fc.property(
-        fc
-          .array(fc.integer({ min: 0, max: 9 }), {
+    assert(
+      property(
+        array(integer({ min: 0, max: 9 }), {
             minLength: 1,
             maxLength: 20,
           })
@@ -83,8 +82,8 @@ describe('calculateChecksum', () => {
   });
 
   it('returns null forinvalid structure', () => {
-    fc.assert(
-      fc.property(fc.string(), (str) => {
+    assert(
+      property(string(), (str) => {
         if (/^\d{8}$|^\d{12,14}$/.test(str)) return true;
 
         return calculateChecksum(str) === null;
@@ -94,8 +93,8 @@ describe('calculateChecksum', () => {
 });
 
 test('checksum is always a digit', () => {
-  fc.assert(
-    fc.property(fc.stringMatching(/^\d{8}$|^\d{12,14}$/), (gtin) => {
+  assert(
+    property(stringMatching(/^\d{8}$|^\d{12,14}$/), (gtin) => {
       const checksum = calculateChecksum(gtin);
       if (checksum === null) return true;
 
@@ -105,8 +104,8 @@ test('checksum is always a digit', () => {
 });
 
 test('wrong checksum should fail validation', () => {
-  fc.assert(
-    fc.property(fc.stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
+  assert(
+    property(stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
       const checksum = calculateChecksum(body + '0');
       if (checksum === null) return true;
 
@@ -118,8 +117,8 @@ test('wrong checksum should fail validation', () => {
 });
 
 test('generated GTIN with calculated checksum should validate', () => {
-  fc.assert(
-    fc.property(fc.stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
+  assert(
+    property(stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
       const checksum = calculateChecksum(body + '0');
 
       if (checksum === null) return true;
