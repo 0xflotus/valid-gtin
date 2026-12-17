@@ -1,5 +1,12 @@
 import { validate, calculateChecksum } from '../dist/index.js';
-import { array, assert, integer, property, string, stringMatching } from 'fast-check';
+import {
+  array,
+  assert,
+  integer,
+  property,
+  string,
+  stringMatching,
+} from 'fast-check';
 import { describe, expect, it, test } from 'vite-plus/test';
 
 describe('GTIN Validation', () => {
@@ -42,8 +49,7 @@ describe('GTIN Validation', () => {
         array(integer({ min: 0, max: 9 }), {
           minLength: 1,
           maxLength: 20,
-        })
-          .map((arr) => arr.join('')),
+        }).map((arr) => arr.join('')),
         (digits) => {
           if (![8, 12, 13, 14].includes(digits.length)) {
             expect(validate(digits)).toBe(false);
