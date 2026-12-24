@@ -4,12 +4,28 @@ on:
   schedule:
     - cron: '30 0 * * *'
   pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/audit.yml
   push:
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/audit.yml
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   npm-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
