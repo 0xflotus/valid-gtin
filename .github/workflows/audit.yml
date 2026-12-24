@@ -18,10 +18,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: npm-audit-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   npm-audit:
     runs-on: ubuntu-latest
