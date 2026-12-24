@@ -18,10 +18,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: testing-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   commitlint:
     name: Commitlint
