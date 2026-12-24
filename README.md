@@ -1,34 +1,59 @@
 # valid-gtin
 
-[![npm version](https://badge.fury.io/js/valid-gtin.svg)](https://badge.fury.io/js/valid-gtin)
-![valid-gtin](https://badgen.net/bundlephobia/minzip/valid-gtin@latest)
-![code size in bytes](https://img.shields.io/github/languages/code-size/0xflotus/valid-gtin?branch=master&label=Code%20Size&logo=GitHub&logoColor=ffffff&labelColor=282828&style=flat)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=0xflotus_valid-gtin&metric=alert_status)](https://sonarcloud.io/dashboard?id=0xflotus_valid-gtin)
-![dependents](https://badgen.net/npm/dependents/valid-gtin)
-![Scc Count Badge](https://sloc.xyz/github/0xflotus/valid-gtin/)
+[![npm version](https://img.shields.io/npm/v/valid-gtin)](https://www.npmjs.com/package/valid-gtin)
+[![CI](https://github.com/0xflotus/valid-gtin/actions/workflows/pipeline.yml/badge.svg)](https://github.com/0xflotus/valid-gtin/actions/workflows/pipeline.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A zero cost lightweight validator function in native javascript for GTINs
+A lightweight, dependency-free JavaScript library for validating GTINs and
+calculating their check digits.
+
+## Features
+
+- Supports GTIN-8, GTIN-12, GTIN-13, and GTIN-14.
+- Validates check digits using the GS1 algorithm.
+- Accepts GTINs as strings, preserving leading zeroes.
+- Ships as an ES module.
+
+## Install
+
+```sh
+npm install valid-gtin
+```
 
 ## Usage
 
-```javascript
-import { validate } from 'valid-gtin';
+```js
+import { validate, calculateChecksum } from 'valid-gtin';
 
-if (validate(GTIN)) {
-  console.log(':)');
-}
+validate('4006381333931'); // true
+validate('4006381333932'); // false
+
+calculateChecksum('4006381333931'); // 1
 ```
+
+`validate(gtin)` returns `true` when the input is a numeric GTIN of a supported
+length and its check digit is correct; otherwise it returns `false`.
+
+`calculateChecksum(gtin)` returns the check digit for a numeric GTIN of a
+supported length, or `null` for invalid input. The final digit is ignored when
+calculating the check digit.
 
 ## Development
 
-To run the tests please checkout this repository and run:
+Use Node.js 26 and npm:
 
-`npm run test`
+```sh
+npm ci
+npm test
+npm run check
+```
 
-The development toolchain uses [Vite+](https://viteplus.dev/) for linting,
-tests, and minified library builds. Install dependencies with `npm ci`; Vite+
-requires Node.js 22.18+, 24.11+, or 26+.
+`npm test` builds the library and runs the test suite. `npm run check` runs the
+project's lint and formatting checks.
 
-## Stargazers over time
+Contributions are welcome. Please run the checks above before opening a pull
+request.
 
-[![Stargazers over time](https://starchart.cc/0xflotus/valid-gtin.svg)](https://starchart.cc/0xflotus/valid-gtin)
+## License
+
+[MIT](LICENSE)
