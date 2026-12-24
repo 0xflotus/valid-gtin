@@ -43,7 +43,7 @@ calculating the check digit.
 Use Node.js 26 and npm:
 
 ```sh
-npm ci
+npm clean-install
 npm test
 npm run check
 ```
