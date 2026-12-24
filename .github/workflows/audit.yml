@@ -9,10 +9,8 @@ on:
       - package-lock.json
       - .github/workflows/audit.yml
   push:
-    paths:
-      - package.json
-      - package-lock.json
-      - .github/workflows/audit.yml
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

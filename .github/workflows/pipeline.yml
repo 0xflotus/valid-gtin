@@ -1,13 +1,12 @@
 name: Testing
 
 on:
+  release:
+    types:
+      - published
   push:
     branches:
       - main
-    paths-ignore:
-      - '**/*.md'
-      - docs/**
-      - LICENSE
   pull_request:
     paths-ignore:
       - '**/*.md'
