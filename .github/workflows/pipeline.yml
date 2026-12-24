@@ -28,30 +28,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check commit messages
+        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed
   size:
     name: Check Size
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
-      - uses: ./.github/actions/setup-node-project
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js and Vite+
+        uses: ./.github/actions/setup-node-project
         with:
           node-version: 26
-      - run: npm clean-install
-      - run: npm run minify && npm run size
+      - name: Install dependencies
+        run: npm clean-install
+      - name: Build and check package size
+        run: npm run minify && npm run size
   lint:
     name: Lint Code Base
     runs-on: ubuntu-slim
     needs: commitlint
     timeout-minutes: 10
     steps:
-      - uses: ./.github/actions/setup-node-project
+      - name: Checkout repository with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js and Vite+
+        uses: ./.github/actions/setup-node-project
         with:
           node-version: 26
-          fetch-depth: 0
-      - run: npm clean-install
-      - run: npm run check
+      - name: Install dependencies
+        run: npm clean-install
+      - name: Run checks
+        run: npm run check
   test:
     name: Testing
     needs:
@@ -85,10 +98,15 @@ jobs:
           ]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Testing with Node ${{ matrix.version }}
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js ${{ matrix.version }} and Vite+
         uses: ./.github/actions/setup-node-project
         with:
           node-version: ${{ matrix.version }}
-      - run: npm clean-install
-      - run: npm run minify
-      - run: npm run coverage
+      - name: Install dependencies
+        run: npm clean-install
+      - name: Build package
+        run: npm run minify
+      - name: Run tests with coverage
+        run: npm run coverage
