@@ -4,13 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - src/**
-      - test/**
-      - package.json
-      - package-lock.json
-      - vite.config.js
-      - .github/workflows/codeql.yml
   pull_request:
     branches:
       - main
