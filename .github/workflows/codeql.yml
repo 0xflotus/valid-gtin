@@ -4,14 +4,36 @@ on:
   push:
     branches:
       - main
+    paths:
+      - src/**
+      - test/**
+      - package.json
+      - package-lock.json
+      - vite.config.js
+      - .github/workflows/codeql.yml
   pull_request:
     branches:
       - main
+    paths:
+      - src/**
+      - test/**
+      - package.json
+      - package-lock.json
+      - vite.config.js
+      - .github/workflows/codeql.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       actions: read
       contents: read

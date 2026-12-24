@@ -4,22 +4,36 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - docs/**
+      - LICENSE
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - docs/**
+      - LICENSE
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: testing-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   commitlint:
     name: Commitlint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed
   size:
     name: Check Size
     runs-on: ubuntu-slim
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,6 +50,7 @@ jobs:
     name: Lint Code Base
     runs-on: ubuntu-slim
     needs: commitlint
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,6 +71,7 @@ jobs:
       - commitlint
       - lint
       - size
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
