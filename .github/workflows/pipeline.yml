@@ -106,7 +106,5 @@ jobs:
           node-version: ${{ matrix.version }}
       - name: Install dependencies
         run: npm clean-install
-      - name: Build package
-        run: npm run minify
       - name: Run tests with coverage
         run: npm run coverage

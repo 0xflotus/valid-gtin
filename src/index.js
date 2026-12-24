@@ -27,10 +27,6 @@ export const calculateChecksum = (gtin) => {
 
   const arr = gtin.split('').map(Number);
 
-  if (arr.some(isNaN)) {
-    return null;
-  }
-
   const sum = arr
     .slice(0, -1)
     .toReversed()

@@ -11,16 +11,14 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "precoverage": "npm run minify",
-    "coverage": "vp test run --coverage",
+    "coverage": "npm run minify && vp test run --coverage",
     "prepublishOnly": "npm run check && npm run test",
     "check": "vp check src test vite.config.js commitlint.config.mjs .size-limit.cjs package.json",
     "lint": "vp lint src test vite.config.js commitlint.config.mjs .size-limit.cjs",
     "minify": "vp pack",
     "presize": "npm run minify",
     "size": "size-limit",
-    "pretest": "npm run minify",
-    "test": "vp test run"
+    "test": "npm run minify && vp test run"
   },
   "devDependencies": {
     "@size-limit/preset-small-lib": "14.3.0",
