@@ -1,8 +1,8 @@
 {
   "name": "valid-gtin-dev",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node@sha256:294bebcbbc229249a8eb0867cf305e82aee9c307e95d46b02518c3335a663b51",
   "features": {
-    "ghcr.io/devcontainers/features/git:1": {}
+    "ghcr.io/devcontainers/features/git@sha256:fd75977de13a9979000e0e78baf949adb0ca71d2398995fa22e0a36d7e7e7fe2": {}
   },
   "customizations": {
     "vscode": {
