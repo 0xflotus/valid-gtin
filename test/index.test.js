@@ -1,4 +1,4 @@
-import { validate, calculateChecksum } from '../dist/index.js';
+import { validate, calculateChecksum } from '../src/index.js';
 import {
   array,
   assert,
