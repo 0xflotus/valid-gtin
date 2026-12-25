@@ -1,8 +1,8 @@
-import { validate, calculateChecksum } from '../src/index.js';
+import { isValidGtin, calculateCheckDigit } from '../src/index.js';
 import { assert, property, stringMatching } from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 
-describe('validate', () => {
+describe('isValidGtin', () => {
   it.each([
     ['96385074', true],
     ['75395124', true],
@@ -23,16 +23,16 @@ describe('validate', () => {
     ['999999999999', false],
     ['ABC', false],
     ['', false],
-  ])('validate(%s) -> %s', (gtin, expected) => {
+  ])('isValidGtin(%s) -> %s', (gtin, expected) => {
     expect.hasAssertions();
-    expect(validate(gtin)).toBe(expected);
+    expect(isValidGtin(gtin)).toBe(expected);
   });
 
   it.each([123, true, {}, null, undefined])(
     'rejects non-string input (%s)',
     (gtin) => {
       expect.hasAssertions();
-      expect(validate(gtin)).toBe(false);
+      expect(isValidGtin(gtin)).toBe(false);
     },
   );
 
@@ -40,7 +40,7 @@ describe('validate', () => {
     expect.hasAssertions();
     await assert(
       property(stringMatching(/^[^\d]+$/), (str) => {
-        expect(validate(str)).toBe(false);
+        expect(isValidGtin(str)).toBe(false);
       }),
     );
   });
@@ -49,7 +49,7 @@ describe('validate', () => {
     expect.hasAssertions();
     await assert(
       property(stringMatching(/^\d{1,7}$|^\d{9,11}$|^\d{15,20}$/), (digits) => {
-        expect(validate(digits)).toBe(false);
+        expect(isValidGtin(digits)).toBe(false);
       }),
     );
   });
@@ -58,11 +58,11 @@ describe('validate', () => {
     expect.hasAssertions();
     await assert(
       property(stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
-        const checksum = calculateChecksum(body + '0');
-        expect(checksum).not.toBeNull();
+        const checkDigit = calculateCheckDigit(body + '0');
+        expect(checkDigit).not.toBeNull();
 
-        const wrong = (checksum + 1) % 10;
-        expect(validate(body + wrong)).toBe(false);
+        const wrongCheckDigit = (checkDigit + 1) % 10;
+        expect(isValidGtin(body + wrongCheckDigit)).toBe(false);
       }),
     );
   });
@@ -71,16 +71,16 @@ describe('validate', () => {
     expect.hasAssertions();
     await assert(
       property(stringMatching(/^\d{7}$|^\d{11,13}$/), (body) => {
-        const checksum = calculateChecksum(body + '0');
-        expect(checksum).not.toBeNull();
+        const checkDigit = calculateCheckDigit(body + '0');
+        expect(checkDigit).not.toBeNull();
 
-        expect(validate(body + checksum)).toBe(true);
+        expect(isValidGtin(body + checkDigit)).toBe(true);
       }),
     );
   });
 });
 
-describe('calculateChecksum', () => {
+describe('calculateCheckDigit', () => {
   it.each([
     ['96385074', 4],
     ['75395124', 4],
@@ -93,24 +93,24 @@ describe('calculateChecksum', () => {
     ['4006381333931', 1],
     ['10701197200002', 2],
     ['ABC123', null],
-  ])('calculateChecksum(%s) -> %s', (gtin, expected) => {
+  ])('calculateCheckDigit(%s) -> %s', (gtin, expected) => {
     expect.hasAssertions();
-    expect(calculateChecksum(gtin)).toBe(expected);
+    expect(calculateCheckDigit(gtin)).toBe(expected);
   });
 
   it.each([123, true, {}, null, undefined])(
     'returns null for non-string input (%s)',
     (gtin) => {
       expect.hasAssertions();
-      expect(calculateChecksum(gtin)).toBeNull();
+      expect(calculateCheckDigit(gtin)).toBeNull();
     },
   );
 
   it('returns null if string contains non-numeric characters', () => {
     expect.hasAssertions();
-    expect(calculateChecksum('1234abcd')).toBeNull();
-    expect(calculateChecksum('abc')).toBeNull();
-    expect(calculateChecksum('12 34')).toBeNull();
+    expect(calculateCheckDigit('1234abcd')).toBeNull();
+    expect(calculateCheckDigit('abc')).toBeNull();
+    expect(calculateCheckDigit('12 34')).toBeNull();
   });
 
   it('returns null for invalid structure', async () => {
@@ -119,7 +119,7 @@ describe('calculateChecksum', () => {
       property(
         stringMatching(/^[A-Za-z]+$|^\d{1,7}$|^\d{9,11}$|^\d{15,20}$/),
         (str) => {
-          expect(calculateChecksum(str)).toBeNull();
+          expect(calculateCheckDigit(str)).toBeNull();
         },
       ),
     );
@@ -129,10 +129,10 @@ describe('calculateChecksum', () => {
     expect.hasAssertions();
     await assert(
       property(stringMatching(/^\d{8}$|^\d{12,14}$/), (gtin) => {
-        const checksum = calculateChecksum(gtin);
-        expect(checksum).not.toBeNull();
-        expect(checksum).toBeGreaterThanOrEqual(0);
-        expect(checksum).toBeLessThanOrEqual(9);
+        const checkDigit = calculateCheckDigit(gtin);
+        expect(checkDigit).not.toBeNull();
+        expect(checkDigit).toBeGreaterThanOrEqual(0);
+        expect(checkDigit).toBeLessThanOrEqual(9);
       }),
     );
   });

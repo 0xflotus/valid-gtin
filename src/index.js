@@ -1,22 +1,22 @@
 /**
- * Calculates the GTIN checksum digit using the standard GS1 algorithm.
- * The function expects a GTIN string (8, 12, 13 or 14 digits) and calculates
- * the checksum based on all digits except the last one.
+ * Calculates the GTIN check digit using the standard GS1 algorithm.
+ * Expects a GTIN string with 8, 12, 13 or 14 digits and calculates the check
+ * digit from all digits except the last one.
  *
- * @param {string} gtin - The GTIN code as a numeric string.
- * @returns {number|null} The calculated checksum digit (0–9) or null if the input is invalid.
+ * @param {string} gtin - A GTIN as a numeric string.
+ * @returns {number|null} The check digit (0–9), or null if the input is invalid.
  *
  * @example
  * // GTIN-13 example
- * calculateChecksum("4006381333931")
+ * calculateCheckDigit("4006381333931")
  * // → 1
  *
  * @example
  * // Invalid input
- * calculateChecksum("ABC123")
+ * calculateCheckDigit("ABC123")
  * // → null
  */
-export const calculateChecksum = (gtin) => {
+export const calculateCheckDigit = (gtin) => {
   if (!gtin || typeof gtin !== 'string') {
     return null;
   }
@@ -25,48 +25,48 @@ export const calculateChecksum = (gtin) => {
     return null;
   }
 
-  const arr = gtin.split('').map(Number);
+  const digits = gtin.split('').map(Number);
 
-  const sum = arr
+  const weightedSum = digits
     .slice(0, -1)
     .toReversed()
-    .map((v, i) => v * (i % 2 === 0 ? 3 : 1))
-    .reduce((a, b) => a + b, 0);
+    .map((digit, index) => digit * (index % 2 === 0 ? 3 : 1))
+    .reduce((total, digit) => total + digit, 0);
 
-  const calculated = (10 - (sum % 10)) % 10;
+  const checkDigit = (10 - (weightedSum % 10)) % 10;
 
-  return calculated;
+  return checkDigit;
 };
 
 /**
- * Validates a GTIN by comparing its checksum digit with the calculated one.
+ * Checks whether a GTIN has a valid check digit.
  *
- * @param {string} g - The GTIN code as a numeric string (8, 12, 13 or 14 digits).
- * @returns {boolean} Returns true if the GTIN has a valid checksum, otherwise false.
+ * @param {string} gtin - A GTIN as a numeric string (8, 12, 13 or 14 digits).
+ * @returns {boolean} Whether the GTIN has a valid check digit.
  *
  * @example
  * // Valid GTIN-13
- * validate("4006381333931")
+ * isValidGtin("4006381333931")
  * // → true
  *
  * @example
  * // Invalid checksum
- * validate("4006381333932")
+ * isValidGtin("4006381333932")
  * // → false
  *
  * @example
  * // Invalid input
- * validate("123ABC")
+ * isValidGtin("123ABC")
  * // → false
  */
-export const validate = (g) => {
-  if (!g || typeof g !== 'string') {
+export const isValidGtin = (gtin) => {
+  if (!gtin || typeof gtin !== 'string') {
     return false;
   }
 
-  if (!/(^\d{8}$|^\d{12,14}$)/.test(g)) {
+  if (!/(^\d{8}$|^\d{12,14}$)/.test(gtin)) {
     return false;
   }
 
-  return calculateChecksum(g) === Number(g.slice(-1));
+  return calculateCheckDigit(gtin) === Number(gtin.slice(-1));
 };

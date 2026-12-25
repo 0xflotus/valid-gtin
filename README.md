@@ -23,18 +23,18 @@ npm install valid-gtin
 ## Usage
 
 ```js
-import { validate, calculateChecksum } from 'valid-gtin';
+import { isValidGtin, calculateCheckDigit } from 'valid-gtin';
 
-validate('4006381333931'); // true
-validate('4006381333932'); // false
+isValidGtin('4006381333931'); // true
+isValidGtin('4006381333932'); // false
 
-calculateChecksum('4006381333931'); // 1
+calculateCheckDigit('4006381333931'); // 1
 ```
 
-`validate(gtin)` returns `true` when the input is a numeric GTIN of a supported
-length and its check digit is correct; otherwise it returns `false`.
+`isValidGtin(gtin)` returns `true` when the input is a numeric GTIN of a
+supported length and its check digit is correct; otherwise it returns `false`.
 
-`calculateChecksum(gtin)` returns the check digit for a numeric GTIN of a
+`calculateCheckDigit(gtin)` returns the check digit for a numeric GTIN of a
 supported length, or `null` for invalid input. The final digit is ignored when
 calculating the check digit.
 
