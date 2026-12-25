@@ -1,4 +1,4 @@
-import { validate, calculateChecksum } from '../dist/index.js';
+import { validate, calculateChecksum } from '../src/index.js';
 import { assert, property, stringMatching } from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 
