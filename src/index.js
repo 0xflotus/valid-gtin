@@ -68,11 +68,5 @@ export const validate = (g) => {
     return false;
   }
 
-  const result = calculateChecksum(g);
-
-  if (result === null) {
-    return false;
-  }
-
-  return result === Number(g.slice(-1));
+  return calculateChecksum(g) === Number(g.slice(-1));
 };
